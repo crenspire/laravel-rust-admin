@@ -1,0 +1,21 @@
+{% extends "admin::layout" %}
+
+{% block content %}
+<header class="admin-header">
+    <h1>{{ page_title }}</h1>
+</header>
+
+<form class="admin-card admin-form" method="POST" action="{{ action }}">
+    {{ csrf_field() }}
+    {% if method != "POST" %}<input type="hidden" name="_method" value="{{ method }}">{% endif %}
+
+    {% if errors %}<div class="admin-alert" role="alert">Please fix the errors below.</div>{% endif %}
+
+    {% for field in fields %}{% include "admin::field" %}{% endfor %}
+
+    <div class="admin-form-actions">
+        <button class="admin-button admin-button-primary" type="submit">{{ "Create" if creating else "Save" }}</button>
+        <a class="admin-link" href="{{ cancel_url }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "admin::layout" %}
+
+{% block content %}
+<header class="admin-header">
+    <h1>{{ resource.label }}</h1>
+    {% if can_create %}<a class="admin-button admin-button-primary" href="{{ create_url }}">New {{ resource.singular_label }}</a>{% endif %}
+</header>
+
+{% if searchable or filters %}
+<form class="admin-toolbar" method="GET" action="{{ resource.index_url }}" role="search">
+    {% if searchable %}
+    <input class="admin-input admin-search" type="search" name="search" value="{{ search }}" placeholder="Search {{ resource.label }}" aria-label="Search {{ resource.label }}">
+    {% endif %}
+    {% for filter in filters %}
+    <label class="admin-filter">
+        <span>{{ filter.label }}</span>
+        <select class="admin-input" name="{{ filter.param }}">
+            <option value="">All</option>
+            {% for option in filter.options %}<option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+        </select>
+    </label>
+    {% endfor %}
+    {% if sort %}<input type="hidden" name="sort" value="{{ sort }}"><input type="hidden" name="direction" value="{{ direction }}">{% endif %}
+    <button class="admin-button" type="submit">Apply</button>
+    <a class="admin-link" href="{{ reset_url }}">Reset</a>
+</form>
+{% endif %}
+
+<div class="admin-card admin-table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                {% for header in headers %}
+                <th scope="col"{% if header.sorted %} aria-sort="{{ "descending" if header.descending else "ascending" }}"{% endif %}>
+                    {% if header.sortable %}<a href="{{ header.sort_url }}">{{ header.label }}{% if header.sorted %}<span aria-hidden="true">{{ " ↓" if header.descending else " ↑" }}</span>{% endif %}</a>{% else %}{{ header.label }}{% endif %}
+                </th>
+                {% endfor %}
+                <th scope="col" class="admin-actions"><span class="admin-sr">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in page.data %}
+            <tr>
+                {% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}
+                <td class="admin-actions">
+                    {% if row.can_update %}<a href="{{ row.edit_url }}">Edit</a>{% endif %}
+                    {% if row.can_delete %}<a class="admin-danger" href="{{ row.delete_url }}">Delete</a>{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if not page.data %}<p class="admin-empty">No records found.</p>{% endif %}
+</div>
+
+{% if page.total %}
+<footer class="admin-pagination">
+    <p>Showing {{ page.from }} to {{ page.to }} of {{ page.total }}</p>
+    {% if page.last_page > 1 %}
+    <nav aria-label="Pagination">
+        {% for link in page.links %}{% if link.active %}<span class="admin-page" aria-current="page">{{ link.label|safe }}</span>{% elif link.url %}<a class="admin-page" href="{{ link.url }}">{{ link.label|safe }}</a>{% else %}<span class="admin-page admin-disabled">{{ link.label|safe }}</span>{% endif %}{% endfor %}
+    </nav>
+    {% endif %}
+</footer>
+{% endif %}
+{% endblock %}

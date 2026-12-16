@@ -1,0 +1,26 @@
+<div class="admin-field{{ " admin-field-invalid" if error(field.name) }}">
+    {% if field.input == "checkbox" %}
+    <input type="hidden" name="{{ field.name }}" value="0">
+    <label class="admin-check">
+        <input type="checkbox" id="field-{{ field.name }}" name="{{ field.name }}" value="1"{% if old(field.name, "1" if field.checked else "0") == "1" %} checked{% endif %}>
+        {{ field.label }}
+    </label>
+    {% else %}
+    <label for="field-{{ field.name }}">{{ field.label }}{% if field.required %} <span class="admin-required" aria-hidden="true">*</span>{% endif %}</label>
+    {% if field.input == "textarea" %}
+    <textarea class="admin-input" id="field-{{ field.name }}" name="{{ field.name }}" rows="5"{% if field.required %} required{% endif %}{% if field.placeholder %} placeholder="{{ field.placeholder }}"{% endif %}>{{ old(field.name, field.value) }}</textarea>
+    {% elif field.input == "select" %}
+    {% set current = old(field.name, field.value) %}
+    <select class="admin-input" id="field-{{ field.name }}" name="{{ field.name }}"{% if field.required %} required{% endif %}>
+        <option value="">{{ "Choose…" if field.required else "—" }}</option>
+        {% for option in field.options %}<option value="{{ option.value }}"{% if option.value == current|string %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+    </select>
+    {% elif field.input == "password" %}
+    <input class="admin-input" type="password" id="field-{{ field.name }}" name="{{ field.name }}" autocomplete="new-password"{% if field.required %} required{% endif %}{% if field.placeholder %} placeholder="{{ field.placeholder }}"{% endif %}>
+    {% else %}
+    <input class="admin-input" type="{{ field.input }}" id="field-{{ field.name }}" name="{{ field.name }}" value="{{ old(field.name, field.value) }}"{% if field.input == "number" %} step="any"{% endif %}{% if field.required %} required{% endif %}{% if field.placeholder %} placeholder="{{ field.placeholder }}"{% endif %}>
+    {% endif %}
+    {% endif %}
+    {% if field.help %}<p class="admin-help">{{ field.help }}</p>{% endif %}
+    {% if error(field.name) %}<p class="admin-error">{{ error(field.name) }}</p>{% endif %}
+</div>

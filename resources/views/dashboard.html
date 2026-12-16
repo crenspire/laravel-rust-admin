@@ -1,0 +1,19 @@
+{% extends "admin::layout" %}
+
+{% block content %}
+<header class="admin-header">
+    <h1>Dashboard</h1>
+</header>
+{% if cards %}
+<div class="admin-cards">
+    {% for card in cards %}
+    <a class="admin-card admin-stat" href="{{ card.url }}">
+        <span class="admin-stat-label">{{ card.label }}</span>
+        <span class="admin-stat-value">{{ card.count }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<p class="admin-empty">There's nothing for you to manage yet.</p>
+{% endif %}
+{% endblock %}

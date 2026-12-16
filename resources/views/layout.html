@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ page_title }} · {{ title }}</title>
+    <link rel="stylesheet" href="{{ vendor_asset("admin", "admin.css") }}"{% if csp_nonce() %} nonce="{{ csp_nonce() }}"{% endif %}>
+</head>
+<body class="admin-body">
+<div class="admin">
+    <aside class="admin-sidebar">
+        <a class="admin-brand" href="{{ home_url }}">{{ title }}</a>
+        <nav class="admin-nav" aria-label="Admin">
+            <a href="{{ home_url }}"{% if page_title == "Dashboard" %} aria-current="page"{% endif %}>Dashboard</a>
+            {% for item in navigation %}<a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+        </nav>
+    </aside>
+    <main class="admin-main">
+        {% if session("admin_status") %}<div class="admin-flash" role="status">{{ session("admin_status") }}</div>{% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

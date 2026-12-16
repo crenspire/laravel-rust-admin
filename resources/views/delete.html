@@ -1,0 +1,17 @@
+{% extends "admin::layout" %}
+
+{% block content %}
+<header class="admin-header">
+    <h1>Delete {{ resource.singular_label }}</h1>
+</header>
+
+<div class="admin-card admin-confirm">
+    <p>Are you sure you want to delete <strong>{{ record_title }}</strong>? This can't be undone.</p>
+    <form method="POST" action="{{ action }}">
+        {{ csrf_field() }}
+        <input type="hidden" name="_method" value="DELETE">
+        <button class="admin-button admin-button-danger" type="submit">Delete</button>
+        <a class="admin-link" href="{{ cancel_url }}">Cancel</a>
+    </form>
+</div>
+{% endblock %}
