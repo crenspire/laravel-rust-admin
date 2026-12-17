@@ -29,7 +29,7 @@
 //! application may override any of them, and its stylesheet is served from
 //! `/vendor/admin/admin.css`.
 //!
-//! This crate targets Laravel Rust 0.3, which is in beta, and may break with framework releases.
+//! This crate targets Laravel Rust 0.4, which is in beta, and may break with framework releases.
 
 #![deny(missing_docs)]
 

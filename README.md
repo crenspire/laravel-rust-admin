@@ -1,7 +1,7 @@
 # Admin for Laravel Rust
 
 <!-- crenspire:header -->
-![Laravel Rust 0.3](https://img.shields.io/badge/Laravel%20Rust-0.3-ff2d20) ![Rust 1.99+](https://img.shields.io/badge/rust-1.99%2B-dea584) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Laravel Rust 0.4](https://img.shields.io/badge/Laravel%20Rust-0.4-ff2d20) ![Rust 1.99+](https://img.shields.io/badge/rust-1.99%2B-dea584) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Also available for Laravel Go: [crenspire/laravel-go-admin](https://github.com/crenspire/laravel-go-admin).
 
@@ -13,7 +13,7 @@ Also available for Laravel Go: [crenspire/laravel-go-admin](https://github.com/c
 There is no JavaScript build step and no inline script or style: pages are MiniJinja views, and one plain stylesheet is served from `/vendor/admin/admin.css`. The look is neutral and minimal, uses the system font stack, has responsive tables, and follows the visitor's dark mode setting.
 
 > [!WARNING]
-> This crate targets Laravel Rust 0.3 (`laravel-rust` 0.3), which is in beta. A framework release may break it until both reach 1.0.
+> This crate targets Laravel Rust 0.4 (`laravel-rust` 0.4), which is in beta. A framework release may break it until both reach 1.0.
 
 ## Installation
 
